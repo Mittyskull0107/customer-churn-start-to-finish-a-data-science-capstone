@@ -93,8 +93,16 @@ def mark_invalid(df):
     df1.loc[df1['support_tickets'] < 0, 'support_tickets'] = np.nan
     return df1
 
-# Step 4 - churn_rate_by (not yet solved)
-# TODO: implement
+# Step 4 - churn_rate_by
+def churn_rate_by(df, column):
+    valid_df = df.dropna(subset=[column])
+    grouped = valid_df.groupby(column)["churned"].agg(["count", "mean"])
+    result = grouped.reset_index()
+    result = result.rename(columns={"count": "customers", "mean": "churn_rate"})
+    result = result.sort_values(by=["churn_rate", column], ascending=[False, True])
+    result = result.reset_index(drop=True)
+
+    return result
 
 # Step 5 - find_leaky_columns (not yet solved)
 # TODO: implement
