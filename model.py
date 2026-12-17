@@ -73,8 +73,18 @@ def audit_table(df):
         ],
     }
 
-# Step 2 - fix_types (not yet solved)
-# TODO: implement
+# Step 2 - fix_types
+import pandas as pd
+
+
+def fix_types(df):
+    dp=df.drop_duplicates().reset_index(drop=True).copy()
+    for col in ['plan','contract','payment_method']:
+        dp[col]=dp[col].str.strip().str.lower()
+    dp["monthly_charge"]=(dp["monthly_charge"].str.replace("$","",regex=False).str.strip().astype(float))
+    dp["signup_date"] = pd.to_datetime(dp["signup_date"])
+    dp["churned"] = dp["churned"].map({"Yes": 1, "No": 0}).astype(int)
+    return dp
 
 # Step 3 - mark_invalid (not yet solved)
 # TODO: implement
