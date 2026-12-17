@@ -86,8 +86,12 @@ def fix_types(df):
     dp["churned"] = dp["churned"].map({"Yes": 1, "No": 0}).astype(int)
     return dp
 
-# Step 3 - mark_invalid (not yet solved)
-# TODO: implement
+# Step 3 - mark_invalid
+def mark_invalid(df):
+    df1=df.copy()
+    df1.loc[(df1['age']<18)|(df1['age']>100),'age']=np.nan
+    df1.loc[df1['support_tickets'] < 0, 'support_tickets'] = np.nan
+    return df1
 
 # Step 4 - churn_rate_by (not yet solved)
 # TODO: implement
