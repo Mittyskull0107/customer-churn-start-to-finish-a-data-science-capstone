@@ -326,6 +326,18 @@ def targeting_report(y_true, p, top_frac=0.2):
         "lift": lift,
     }
 
-# Step 15 - top_drivers (not yet solved)
-# TODO: implement
+# Step 15 - top_drivers
+def top_drivers(model, names, k=5):
+    pairs = list(zip(names, model.coef_[0]))
+    
+    # Sort by largest |coef| first; ties broken by name (A to Z)
+    pairs.sort(key=lambda item: (-abs(item[1]), item[0]))
+    
+    result = []
+    for name, coef in pairs[:k]:
+        c = float(coef)
+        direction = "raises" if c > 0 else "lowers"
+        result.append((name, round(c, 3), direction))
+        
+    return result
 
