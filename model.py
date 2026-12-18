@@ -198,8 +198,31 @@ def apply_preprocessor(prep, df):
     X = np.column_stack(cols) if cols else np.empty((len(df), 0), dtype=float)
     return X, names
 
-# Step 10 - baseline_metrics (not yet solved)
-# TODO: implement
+# Step 10 - baseline_metrics
+import numpy as np
+
+
+def baseline_metrics(y_train, y_test):
+    y_train = np.asarray(y_train)
+    y_test = np.asarray(y_test)
+
+    base_rate = float(np.mean(y_train == 1))
+    majority_class = 1 if base_rate > 0.5 else 0
+
+    accuracy = float(np.mean(y_test == majority_class))
+
+    actual_churners = (y_test == 1).sum()
+    if actual_churners == 0:
+        recall = 0.0
+    else:
+        recall = float(np.sum((y_test == 1) & (majority_class == 1)) / actual_churners)
+
+    return {
+        "majority_class": majority_class,
+        "accuracy": accuracy,
+        "recall": recall,
+        "base_rate": base_rate,
+    }
 
 # Step 11 - train_model (not yet solved)
 # TODO: implement
