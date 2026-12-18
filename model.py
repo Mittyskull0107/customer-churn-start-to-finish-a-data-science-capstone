@@ -174,8 +174,29 @@ def fit_preprocessor(train, numeric, categorical):
         "levels": levels,
     }
 
-# Step 9 - apply_preprocessor (not yet solved)
-# TODO: implement
+# Step 9 - apply_preprocessor
+import numpy as np
+
+
+def apply_preprocessor(prep, df):
+    cols = []
+    names = []
+
+    for col in prep["numeric"]:
+        values = df[col].fillna(prep["median"][col]).to_numpy(dtype=float)
+        standardized = (values - prep["mean"][col]) / prep["std"][col]
+        cols.append(standardized)
+        names.append(col)
+
+    for col in prep["categorical"]:
+        series = df[col]
+        for level in prep["levels"][col]:
+            encoded = (series == level).to_numpy(dtype=float)
+            cols.append(encoded)
+            names.append(f"{col}={level}")
+
+    X = np.column_stack(cols) if cols else np.empty((len(df), 0), dtype=float)
+    return X, names
 
 # Step 10 - baseline_metrics (not yet solved)
 # TODO: implement
