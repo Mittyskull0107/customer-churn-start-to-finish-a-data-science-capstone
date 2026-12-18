@@ -291,8 +291,40 @@ def choose_threshold(y_true, p, cost_fp, cost_fn):
 
     return (best_threshold, best_cost)
 
-# Step 14 - targeting_report (not yet solved)
-# TODO: implement
+# Step 14 - targeting_report
+import numpy as np
+
+
+def targeting_report(y_true, p, top_frac=0.2):
+    y_true = np.asarray(y_true)
+    p = np.asarray(p, dtype=float)
+    n = len(y_true)
+
+    contacted = max(1, int(np.ceil(top_frac * n)))
+
+    # Sort descending by p; kind="stable" keeps earlier index first on ties
+    order = np.argsort(-p, kind="stable")
+    top_idx = order[:contacted]
+
+    churners_reached = int(np.sum(y_true[top_idx] == 1))
+    total_churners = int(np.sum(y_true == 1))
+
+    precision = float(churners_reached / contacted)
+    if total_churners == 0:
+        recall = 0.0
+        lift = 0.0
+    else:
+        recall = float(churners_reached / total_churners)
+        base_rate = total_churners / n
+        lift = float(precision / base_rate)
+
+    return {
+        "contacted": contacted,
+        "churners_reached": churners_reached,
+        "recall": recall,
+        "precision": precision,
+        "lift": lift,
+    }
 
 # Step 15 - top_drivers (not yet solved)
 # TODO: implement
