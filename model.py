@@ -104,8 +104,22 @@ def churn_rate_by(df, column):
 
     return result
 
-# Step 5 - find_leaky_columns (not yet solved)
-# TODO: implement
+# Step 5 - find_leaky_columns
+def find_leaky_columns(df, target="churned", min_present=20):
+    leaky = []
+    
+    for col in df.columns:
+        if col == target:
+            continue
+        
+        present = df[col].notna()
+        has_missing = not present.all()
+        enough_present = present.sum() >= min_present
+        if has_missing and enough_present:
+            if df.loc[present, target].nunique() == 1:
+                leaky.append(col)
+                
+    return leaky
 
 # Step 6 - add_features (not yet solved)
 # TODO: implement
