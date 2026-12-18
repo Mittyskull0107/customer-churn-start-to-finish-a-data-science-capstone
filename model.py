@@ -233,8 +233,40 @@ def train_model(X, y, C=1.0):
     model.fit(X, y)
     return model
 
-# Step 12 - evaluate_model (not yet solved)
-# TODO: implement
+# Step 12 - evaluate_model
+import numpy as np
+from sklearn.metrics import roc_auc_score
+
+
+def evaluate_model(y_true, p, threshold=0.5):
+    y_true = np.asarray(y_true)
+    p = np.asarray(p, dtype=float)
+    y_pred = (p >= threshold).astype(int)
+
+    tp = int(np.sum((y_true == 1) & (y_pred == 1)))
+    fp = int(np.sum((y_true == 0) & (y_pred == 1)))
+    fn = int(np.sum((y_true == 1) & (y_pred == 0)))
+    tn = int(np.sum((y_true == 0) & (y_pred == 0)))
+
+    precision = float(tp / (tp + fp)) if (tp + fp) > 0 else 0.0
+    recall = float(tp / (tp + fn)) if (tp + fn) > 0 else 0.0
+    f1 = (
+        float(2 * precision * recall / (precision + recall))
+        if (precision + recall) > 0
+        else 0.0
+    )
+    auc = float(roc_auc_score(y_true, p))
+
+    return {
+        "auc": auc,
+        "precision": precision,
+        "recall": recall,
+        "f1": f1,
+        "tp": tp,
+        "fp": fp,
+        "fn": fn,
+        "tn": tn,
+    }
 
 # Step 13 - choose_threshold (not yet solved)
 # TODO: implement
