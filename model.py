@@ -121,8 +121,19 @@ def find_leaky_columns(df, target="churned", min_present=20):
                 
     return leaky
 
-# Step 6 - add_features (not yet solved)
-# TODO: implement
+# Step 6 - add_features
+import pandas as pd
+
+
+def add_features(df, drop_columns, snapshot="2025-01-01"):
+    df1=df.copy()
+    snpsht_dt=pd.to_datetime(snapshot)
+    signup_dt=pd.to_datetime(df1["signup_date"])
+    df1["tenure_months"]=(snpsht_dt-signup_dt).dt.days//30
+    tenr_months=df1["tenure_months"].replace(0,1)
+    df1["tickets_per_month"]=df1["support_tickets"]/tenr_months
+    df1=df1.drop(columns=list(drop_columns),errors="ignore")
+    return df1
 
 # Step 7 - split_customers (not yet solved)
 # TODO: implement
