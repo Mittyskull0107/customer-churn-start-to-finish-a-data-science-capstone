@@ -224,8 +224,14 @@ def baseline_metrics(y_train, y_test):
         "base_rate": base_rate,
     }
 
-# Step 11 - train_model (not yet solved)
-# TODO: implement
+# Step 11 - train_model
+from sklearn.linear_model import LogisticRegression
+
+
+def train_model(X, y, C=1.0):
+    model = LogisticRegression(C=C, max_iter=2000, tol=1e-8)
+    model.fit(X, y)
+    return model
 
 # Step 12 - evaluate_model (not yet solved)
 # TODO: implement
