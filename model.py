@@ -143,8 +143,36 @@ def split_customers(df, test_size=0.25, seed=0):
   train,test=train_test_split(df,test_size=test_size,random_state=seed,stratify=df["churned"],)
   return train.reset_index(drop=True),test.reset_index(drop=True)
 
-# Step 8 - fit_preprocessor (not yet solved)
-# TODO: implement
+# Step 8 - fit_preprocessor
+def fit_preprocessor(train, numeric, categorical):
+    median = {}
+    mean = {}
+    std = {}
+    levels = {}
+
+    for col in numeric:
+        med = float(train[col].median(skipna=True))
+        filled = train[col].fillna(med)
+        mu = float(filled.mean())
+        sigma = float(filled.std(ddof=0))
+        if sigma == 0.0:
+            sigma = 1.0
+
+        median[col] = med
+        mean[col] = mu
+        std[col] = sigma
+
+    for col in categorical:
+        levels[col] = sorted(train[col].dropna().unique().tolist())
+
+    return {
+        "numeric": list(numeric),
+        "categorical": list(categorical),
+        "median": median,
+        "mean": mean,
+        "std": std,
+        "levels": levels,
+    }
 
 # Step 9 - apply_preprocessor (not yet solved)
 # TODO: implement
