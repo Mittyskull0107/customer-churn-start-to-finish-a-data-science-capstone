@@ -135,8 +135,13 @@ def add_features(df, drop_columns, snapshot="2025-01-01"):
     df1=df1.drop(columns=list(drop_columns),errors="ignore")
     return df1
 
-# Step 7 - split_customers (not yet solved)
-# TODO: implement
+# Step 7 - split_customers
+from sklearn.model_selection import train_test_split
+
+
+def split_customers(df, test_size=0.25, seed=0):
+  train,test=train_test_split(df,test_size=test_size,random_state=seed,stratify=df["churned"],)
+  return train.reset_index(drop=True),test.reset_index(drop=True)
 
 # Step 8 - fit_preprocessor (not yet solved)
 # TODO: implement
