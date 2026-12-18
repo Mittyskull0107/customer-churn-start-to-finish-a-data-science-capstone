@@ -268,8 +268,28 @@ def evaluate_model(y_true, p, threshold=0.5):
         "tn": tn,
     }
 
-# Step 13 - choose_threshold (not yet solved)
-# TODO: implement
+# Step 13 - choose_threshold
+import numpy as np
+
+
+def choose_threshold(y_true, p, cost_fp, cost_fn):
+    y_true = np.asarray(y_true)
+    p = np.asarray(p, dtype=float)
+
+    best_threshold = None
+    best_cost = None
+
+    for t in [round(0.05 * i, 2) for i in range(1, 20)]:
+        y_pred = (p >= t).astype(int)
+        fp = int(np.sum((y_true == 0) & (y_pred == 1)))
+        fn = int(np.sum((y_true == 1) & (y_pred == 0)))
+        cost = fp * cost_fp + fn * cost_fn
+
+        if best_cost is None or cost < best_cost:
+            best_cost = cost
+            best_threshold = t
+
+    return (best_threshold, best_cost)
 
 # Step 14 - targeting_report (not yet solved)
 # TODO: implement
